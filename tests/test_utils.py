@@ -95,6 +95,11 @@ class TestSuperLen:
 
         assert super_len(NoLenBoomFile()) == 0
 
+    @pytest.mark.parametrize("fmt", ["B", "H", "I"])
+    def test_memoryview_byte_length(self, fmt):
+        data = b"abcdefgh"
+        assert super_len(memoryview(data).cast(fmt)) == len(data)
+
     def test_string(self):
         assert super_len("Test") == 4
 

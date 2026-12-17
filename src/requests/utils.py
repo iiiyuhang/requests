@@ -166,6 +166,10 @@ def super_len(o: Any) -> int:
         # of latin-1 (iso-8859-1) like http.client.
         o = o.encode("utf-8")
 
+    if isinstance(o, memoryview):
+        # len() counts elements in the first dimension, not bytes.
+        return o.nbytes
+
     if hasattr(o, "__len__"):
         total_length = len(o)
 
